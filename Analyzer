@@ -1,0 +1,24 @@
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.io.IOException;
+
+public class AnalisadorLog {
+    public static void main(String[] args) {
+        String caminhoArquivo = "log_sistema.txt"; // Arquivo que você vai analisar
+        int contadorErros = 0;
+
+        try (BufferedReader br = new BufferedReader(new FileReader(caminhoArquivo))) {
+            String linha;
+            while ((linha = br.readLine()) != null) {
+                if (linha.contains("ERROR")) {
+                    contadorErros++;
+                    System.out.println("Erro encontrado: " + linha);
+                }
+            }
+            System.out.println("--- Resumo do Diagnóstico ---");
+            System.out.println("Total de erros críticos: " + contadorErros);
+        } catch (IOException e) {
+            System.out.println("Erro ao ler o arquivo: " + e.getMessage());
+        }
+    }
+}
